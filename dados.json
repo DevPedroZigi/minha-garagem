@@ -672,5 +672,33 @@
   "media": "R$ 110",
   "obs": "Cinza com faixa vermelha #18 · JBL59 · Mercado Livre R$ 80–135",
   "foto": "fotos/n/jeep-wrangler-jurassic-park-2d6b6a81.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796214982185,
+  "id": "minigt-1247-bmw-m4-1",
+  "nome": "BMW M4 GT3 EVO #1 Paul Miller Racing iHeartRadio (Mini GT) — pré-venda",
+  "marca": "Mini GT",
+  "ano": "2026",
+  "serie": "Mini GT #1247 · IMSA Daytona 24h 2025",
+  "preco": "",
+  "media": "R$ 150",
+  "obs": "Mini GT 1:64 · pré-venda, lançamento previsto out–dez/2026 · ainda sem anúncio no Brasil; estimativa pelos outros M4 Mini GT (R$ 140–200)",
+  "foto": "fotos/n/minigt-1247-bmw-m4-1-560afd2f.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796214982186,
+  "id": "minigt-1108-bmw-m4-91",
+  "nome": "BMW M4 GT3 #91 FIST Team AAI (Mini GT)",
+  "marca": "Mini GT",
+  "ano": "2025",
+  "serie": "Mini GT #1108 · China GT · exclusivo loja Dongguan",
+  "preco": "",
+  "media": "R$ 800",
+  "obs": "Mini GT 1:64 · exclusivo da loja oficial de Dongguan (China), raro · eBay US$ 150 (1 venda) · sem anúncio no Brasil",
+  "foto": "fotos/n/minigt-1108-bmw-m4-91-5ec84197.jpg"
  }
 ]
