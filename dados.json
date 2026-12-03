@@ -700,5 +700,61 @@
   "media": "R$ 800",
   "obs": "Mini GT 1:64 · exclusivo da loja oficial de Dongguan (China), raro · eBay US$ 150 (1 venda) · sem anúncio no Brasil",
   "foto": "fotos/n/minigt-1108-bmw-m4-91-5ec84197.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796302007593,
+  "id": "para64-amg-gt3-toyo-32",
+  "nome": "Mercedes-AMG GT3 Evo #32 Toyo Tires (PARA64) — pré-venda",
+  "marca": "Outra",
+  "ano": "2027",
+  "serie": "PARA64 · 24h Nürburgring 2026",
+  "preco": "",
+  "media": "R$ 115",
+  "obs": "PARA64 1:64 · pré-venda TS Diecast R$ 115,40 (entrada R$ 15 até 15/12/2026) · chegada prevista jun/2027",
+  "foto": "fotos/n/para64-amg-gt3-toyo-32-54201e7f.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796302007594,
+  "id": "para64-audi-r8-kfc-24",
+  "nome": "Audi R8 LMS Evo #24 KFC (PARA64) — pré-venda",
+  "marca": "Outra",
+  "ano": "2027",
+  "serie": "PARA64 · GT World Challenge Australia 2026",
+  "preco": "",
+  "media": "R$ 115",
+  "obs": "PARA64 1:64 · pré-venda TS Diecast R$ 115,40 (entrada R$ 15 até 15/12/2026) · chegada prevista jun/2027",
+  "foto": "fotos/n/para64-audi-r8-kfc-24-4f4264eb.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796302007595,
+  "id": "para64-porsche-gt2rs-branco",
+  "nome": "Porsche 911 GT2 RS Clubsport branco (PARA64) — pré-venda",
+  "marca": "Outra",
+  "ano": "2027",
+  "serie": "PARA64 · 2019 Clubsport",
+  "preco": "",
+  "media": "R$ 115",
+  "obs": "PARA64 1:64 · pré-venda TS Diecast R$ 115,40 (entrada R$ 15 até 15/12/2026) · chegada prevista jun/2027",
+  "foto": "fotos/n/para64-porsche-gt2rs-branco-7311d2c6.jpg"
+ },
+ {
+  "tipo": "Outro",
+  "status": "quero",
+  "criado": 1796302007596,
+  "id": "minigt-1129-huracan-dex-45",
+  "nome": "Lamborghini Huracán GT3 EVO2 #45 DEX Imaging (Mini GT)",
+  "marca": "Mini GT",
+  "ano": "2024",
+  "serie": "Mini GT #1129 · IMSA Daytona 24h 2024",
+  "preco": "",
+  "media": "R$ 180",
+  "obs": "Mini GT 1:64 · Mercado Livre R$ 179,90 (1 anúncio achado)",
+  "foto": "fotos/n/minigt-1129-huracan-dex-45-a6bb0eca.jpg"
  }
 ]
