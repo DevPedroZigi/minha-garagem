@@ -457,12 +457,20 @@ async function carregar(){
 }
 async function putFile(path,contentB64,msg,fileSha){
   const r=await gh(path,{method:"PUT",body:JSON.stringify({message:msg,content:contentB64,branch:BRANCH,...(fileSha?{sha:fileSha}:{})})});
-  if(!r.ok)throw new Error((await r.json()).message||r.status);
+  if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).message||r.status);e.status=r.status;throw e}
   return (await r.json()).content.sha;
 }
-async function salvarDados(msg){
-  try{sha=await putFile("dados.json",b64(JSON.stringify(cars,null,1)),msg,sha)}
-  catch(e){ // alguém (outra aba) salvou antes: recarrega e avisa
+// aplicar(): faz a mudança em "cars". Se a lista mudou no GitHub desde que a página abriu
+// (outra aba, outro aparelho ou atualização feita fora do site), recarrega, refaz a mudança e salva de novo.
+const conflito=e=>e.status===409||/does not match|sha/i.test(e.message);
+async function salvarDados(msg,aplicar){
+  aplicar?.();
+  const put=()=>putFile("dados.json",b64(JSON.stringify(cars,null,1)),msg,sha);
+  try{sha=await put()}
+  catch(e){
+    if(aplicar&&conflito(e)){
+      try{await carregar();aplicar();sha=await put();render();return}catch(e2){e=e2}
+    }
     toast("Não salvou: "+e.message+". Recarreguei a lista, tente de novo.");await carregar();render();throw e}
 }
 async function subirFoto(id,dataUrl){
@@ -620,16 +628,17 @@ $("save").onclick=()=>ocupado($("save"),async()=>{
   let f=foto;if(f.startsWith("data:"))f=await subirFoto(id,f);
   const c={...(editing||{id,criado:Date.now()}),nome,status,foto:f,ano:$("fAno").value.trim(),serie:$("fSerie").value.trim(),
     tipo:$("fTipoM").value,marca:$("fMarca").value,preco:$("fPreco").value.trim(),media:$("fMedia").value.trim(),obs:$("fObs").value.trim()};
-  const np=parseInt($("fPrio").value,10);
-  const i=cars.findIndex(x=>x.id===c.id);if(i>=0)cars[i]=c;else cars.push(c);
-  if(status==="quero"&&np>0){ // entra na posição pedida e empurra os outros
-    const outros=prioLista().filter(x=>x!==c);outros.splice(Math.min(np,outros.length+1)-1,0,c);outros.forEach((x,k)=>x.prioridade=k+1)}
-  else delete c.prioridade;
-  renumerar();
-  await salvarDados(`${editing?"Editar":"Adicionar"}: ${nome}`);close();render();toast(editing?"Atualizado":"Adicionado");
+  const np=parseInt($("fPrio").value,10),st=status;
+  const aplicar=()=>{
+    const i=cars.findIndex(x=>x.id===c.id);if(i>=0)cars[i]=c;else cars.push(c);
+    if(st==="quero"&&np>0){ // entra na posição pedida e empurra os outros
+      const outros=prioLista().filter(x=>x!==c);outros.splice(Math.min(np,outros.length+1)-1,0,c);outros.forEach((x,k)=>x.prioridade=k+1)}
+    else delete c.prioridade;
+    renumerar()};
+  await salvarDados(`${editing?"Editar":"Adicionar"}: ${nome}`,aplicar);close();render();toast(editing?"Atualizado":"Adicionado");
 });
 $("del").onclick=()=>{if(!editing||!confirm(`Excluir "${editing.nome}"?`))return;
-  ocupado($("del"),async()=>{cars=cars.filter(x=>x.id!==editing.id);await salvarDados(`Excluir: ${editing.nome}`);close();render();toast("Excluído")})};
+  ocupado($("del"),async()=>{const id=editing.id;await salvarDados(`Excluir: ${editing.nome}`,()=>{cars=cars.filter(x=>x.id!==id)});close();render();toast("Excluído")})};
 
 /* ---------- foto grande ---------- */
 function abrirVisor(c){
@@ -648,11 +657,16 @@ $("lista").onclick=async e=>{
   if(!token||e.target.closest("a"))return;
   const m=e.target.closest("[data-mv]");
   if(m){e.stopPropagation();const l=prioLista(),k=l.findIndex(x=>x.id===m.dataset.id),j=k+Number(m.dataset.mv);
-    if(j<0||j>=l.length)return;[l[k],l[j]]=[l[j],l[k]];l.forEach((x,n)=>x.prioridade=n+1);render();
-    try{await salvarDados(`Prioridade: ${l[j].nome} -> #${j+1}`)}catch{}return}
+    if(j<0||j>=l.length)return;const ida=l[k].id,idb=l[j].id,nome=l[k].nome;
+    const trocar=()=>{const p=prioLista(),a=p.findIndex(x=>x.id===ida),b=p.findIndex(x=>x.id===idb);if(a<0||b<0)return;
+      [p[a],p[b]]=[p[b],p[a]];p.forEach((x,n)=>x.prioridade=n+1)};
+    trocar();render();
+    try{await salvarDados(`Prioridade: ${nome} -> #${j+1}`,()=>{if(prioLista().findIndex(x=>x.id===ida)!==j)trocar()})}catch{}return}
   const g=e.target.closest("[data-got]");
-  if(g){e.stopPropagation();const c=cars.find(x=>x.id===g.dataset.got);c.status="tenho";renumerar();render();
-    try{await salvarDados(`Peguei: ${c.nome}`);toast("Foi pra garagem")}catch{}return}
+  if(g){e.stopPropagation();const id=g.dataset.got,nome=cars.find(x=>x.id===id)?.nome;
+    const pegar=()=>{const c=cars.find(x=>x.id===id);if(c)c.status="tenho";renumerar()};
+    pegar();render();
+    try{await salvarDados(`Peguei: ${nome}`,pegar);toast("Foi pra garagem")}catch{}return}
   const card=e.target.closest(".card,.destaque");if(card)openModal(cars.find(x=>x.id===card.dataset.id));
 };
 function trocarAba(t){tab=t;document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute(x.closest(".mini")?"aria-pressed":"aria-selected",x.dataset.tab===t));render()}
